@@ -1,0 +1,6 @@
+﻿[Main -> Int]
+Push "Test\n"
+IoPrint
+
+Push 0
+Return
