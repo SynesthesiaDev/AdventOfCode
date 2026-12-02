@@ -1,6 +1,58 @@
-﻿[Main -> Int]
-Push "Test\n"
-IoPrint
+﻿import "file.ends"
+import "array.ends"
+import "map.ends"
+
+[Main -> Int]
+Push "C:/Users/Synesthesia/RiderProjects/AdventOfCode/AdventOfCode/inputs/2026/day_1.txt"
+FileOpen
+Store _stream
+
+Load _stream
+Call *File::ReadLines
+Store _lines
+
+Call *Map::New
+Store _map
+
+Load _lines
+ArrLen
+#For
+    Store _i
+    
+    Load _lines
+    Load _i
+    ArrGet
+    ParseInt
+    Store _num    
+   
+    Load _map
+    Load _num
+    Call *Map::ContainsKey
+    Not
+    #If
+        Push 1
+        Store _numTimes
+    #Else
+        Load _map
+        Load _num
+        Call *Map::Get
+        Push 1
+        Add
+        Store _numTimes
+    #EndIf
+    
+    Load _map
+    Load _num
+    Load _numTimes
+    Call *Map::Push
+#EndFor
+
+
+Load _map
+Call *Map::Print
+
+Load _stream
+FileClose
 
 Push 0
 Return
