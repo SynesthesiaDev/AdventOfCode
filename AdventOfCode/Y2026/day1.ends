@@ -3,7 +3,7 @@ import "array.ends"
 import "map.ends"
 
 [Main -> Int]
-Push "C:/Users/Synesthesia/RiderProjects/AdventOfCode/AdventOfCode/inputs/2026/day_1.txt"
+Push "AdventOfCode/inputs/2026/day_1.txt"
 FileOpen
 Store _stream
 
@@ -47,9 +47,67 @@ ArrLen
     Call *Map::Push
 #EndFor
 
+Load _map
+Call *Map::SortByValueDesc
+
+Push 1
+Store _final
+
+Push 3
+#For
+    Store _i
+    
+    Load _map
+    Load _i
+    Call *Map::GetKey
+    Store _key
+    
+    Load _final
+    Store _old
+    
+    Load _old
+    Load _key
+    Mult
+    Store _final
+#EndFor
+
+Push "Solution to part 1: "
+Load _final
+ToStr
+StrJoin
+Call *Std::PrintLn
+
+// PART 2:
 
 Load _map
-Call *Map::Print
+Call *Map::SortByValueAsc
+
+Push 1
+Store _final
+
+Push 3
+#For
+    Store _i
+    
+    Load _map
+    Load _i
+    Call *Map::GetKey
+    Store _key
+    
+    Load _final
+    Store _old
+    
+    Load _old
+    Load _key
+    Mult
+    Store _final
+#EndFor
+
+Push "Solution to part 2: "
+Load _final
+ToStr
+StrJoin
+Call *Std::PrintLn
 
 Load _stream
 FileClose
