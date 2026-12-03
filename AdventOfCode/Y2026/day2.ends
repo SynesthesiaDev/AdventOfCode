@@ -1,0 +1,206 @@
+﻿import "std.ends"
+import "file.ends"
+import "array.ends"
+import "map.ends"
+
+[Main -> Int]
+Push "AdventOfCode/inputs/2026/day_2.txt"
+FileOpen
+Store _stream
+
+Load _stream
+Call *File::ReadString
+Store _program
+
+Call *PrepareLookup
+Store _lookup
+
+Load _program
+StrLen
+ArrNew
+Store _indices
+
+// program
+Load _program
+StrLen
+#For
+    Store _i
+    
+    Load _program
+    Load _i
+    StrCharAt
+    Store _ch
+
+    Load _lookup
+    Load _ch
+    Call *Arr::IndexOf //number we need to move to    
+    Store _waypoint
+    
+    Load _indices
+    Load _waypoint
+    Call *Arr::Push
+#EndFor
+
+// Part 1   
+Push "Solution to part 1: "
+
+Load _indices
+Call *RunProgram
+ToStr
+
+StrJoin
+Call *Std::PrintLn
+
+// Part 2   
+Load _indices
+Call *Arr::SortDesc
+
+Push 0
+Store _zeros
+
+Load _indices
+ArrLen
+#For
+    Store _i
+    
+    Load _indices
+    Load _i
+    ArrGet
+    Push 0
+    Eq
+    #If
+        Load _zeros
+        Push 1
+        Add
+        Store _zeros
+    #EndIf
+#EndFor
+
+// Resize the array to crop off the zeros since they are at the end
+Load _indices
+ArrLen
+Load _zeros
+Sub
+Store _newArrSize
+
+Load _indices
+Load _newArrSize
+Call *Arr::Resize
+Store _indices
+
+// Now we need to pre-pend the amount of zeros to the beginning
+Load _zeros
+#For
+    Pop
+    Load _indices
+    Push 0
+    Call *Arr::Prepend
+    Store _indices
+#EndFor
+
+Push "Solution to part 2: "
+
+Load _indices
+Call *RunProgram
+ToStr
+
+StrJoin
+Call *Std::PrintLn
+
+Push 0
+Return
+
+// Array of ints
+[RunProgram(Array) -> Int]
+Store _program
+
+Push 0
+Store _moves
+
+Push 0
+Store _ptr
+
+Load _program
+ArrLen
+#For
+    Store _i
+    
+    Load _program
+    Load _i
+    ArrGet
+    Store _waypoint
+
+    Push False
+    Store _canBreak
+   
+    
+    #While
+    
+        Load _waypoint
+        Load _ptr
+        Eq
+        Load _canBreak
+        And
+        Not
+    #Do
+        Load _ptr
+        Push 1
+        Add
+        Store _ptr
+        
+        Load _moves
+        Push 1
+        Add
+        Store _moves
+        
+        Load _ptr
+        Push 6
+        Eq
+        #If
+            Push 0
+            Store _ptr
+        #EndIf
+        
+        Load _canBreak
+        Not
+        #If
+            Push True
+            Store _canBreak
+        #EndIf
+    #EndWhile
+#EndFor
+
+Load _moves
+Return
+
+[PrepareLookup -> Array]
+Push 6
+ArrNew
+Store _lookup
+
+Load _lookup
+Push 'r'
+Call *Arr::Push
+
+Load _lookup
+Push 'o'
+Call *Arr::Push
+
+Load _lookup
+Push 'y'
+Call *Arr::Push
+
+Load _lookup
+Push 'g'
+Call *Arr::Push
+
+Load _lookup
+Push 'b'
+Call *Arr::Push
+
+Load _lookup
+Push 'v'
+Call *Arr::Push
+
+Load _lookup
+Return

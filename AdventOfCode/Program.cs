@@ -5,7 +5,7 @@ namespace AdventOfCode;
 
 internal class Program
 {
-    private static readonly int endstack_solution_day = 1;
+    private static readonly int endstack_solution_day = 2;
     private const string base_folder = @"AdventOfCode/Y2026/";
 
     private static void Main(string[] args)
